@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cihuy_App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body onload="selectFormula('FORMULA_A')">
+    <div class="container">
+        
+        <h1>VALIDASI</h1>
+
+        <div class="formula-buttons">
+            <button class="formula-btn active" data-formula="FORMULA_A" onclick="selectFormula('FORMULA_A')">ABCD</button>
+            <button class="formula-btn" data-formula="FORMULA_B" onclick="selectFormula('FORMULA_B')">VBO</button>
+            <button class="formula-btn" data-formula="FORMULA_D" onclick="selectFormula('FORMULA_D')">PDF</button>
+        </div>
+        
+        <input type="hidden" id="activeFormula" value="FORMULA_A"> 
+        
+        <label for="kodeTokoSelect">Kode Toko</label>
+        <span class="custom-select">
+            <select id="kodeTokoSelect" required>
+                <option value="" disabled selected>-- Pilih Kode Toko --</option>
+                <option value="397">397</option>
+                <option value="396">396</option>
+                <option value="431">431</option>
+                <option value="607">607</option>
+                <option value="617">617</option>
+                <option value="479">479</option>
+            </select>
+        </span>
+
+        <label for="nomorKonter" id="labelKonter">Nomor Konter</label>
+        <input type="text" id="nomorKonter" placeholder="Minimal 4 digit" required>
+        
+        <button onclick="hitungKode()">HASIL</button>
+        
+        <div id="hasil">
+            HASIL MUNCUL DISINI
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* 🟢 VARIABEL CSS TEMA UNGU 🟢 */
+:root {
+    --primary-color: #794BC4; /* Ungu Primer (Medium Purple) */
+    --primary-dark: #857a96;  /* Ungu Lebih Gelap (untuk hover/active) */
+    --secondary-color: #6c757d; 
+    --background-color: #f5f0fb; /* Latar belakang sangat muda (sedikit ungu) */
+    --white-color: #ffffff;
+    --success-color: #28a745;
+    --dark-color: #343a40;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--dark-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    width: 100%;
+    max-width: 450px; 
+    padding: 30px; 
+    background-color: var(--white-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px; 
+    font-size: 1.8rem;
+}
+
+
+/* KELOMPOK TOMBOL FORMULA */
+.formula-buttons {
+    display: flex;
+    margin: 0 -30px 30px -30px; 
+    border-bottom: 1px solid #dee2e6;
+}
+.formula-btn {
+    flex-grow: 1; 
+    padding: 10px 5px;
+    background-color: #f8f9fa;
+    color: var(--secondary-color);
+    border: none;
+    border-right: 1px solid #dee2e6;
+    cursor: pointer;
+    border-radius: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    
+    /* ANIMASI: Transisi smooth */
+    transition: background-color 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s; 
+}
+
+/* Efek Hover */
+.formula-btn:hover:not(.active) {
+    background-color: #ebebeb; /* Warna hover sedikit lebih gelap */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Efek Tekanan (saat dipencet) */
+.formula-btn:active {
+    transform: scale(0.98); 
+    box-shadow: none;
+}
+
+
+.formula-btn:last-child {
+    border-right: none;
+}
+.formula-btn.active {
+    background-color: var(--white-color); 
+    color: var(--primary-color); /* Teks Ungu di tombol aktif */
+    border-bottom: 3px solid var(--primary-color); /* Garis ungu tebal */
+    border-right: 1px solid #dee2e6;
+    margin-bottom: -1px;
+    border-radius: 0;
+}
+.formula-btn.active:last-child {
+    border-right: none;
+}
+
+/* INPUT & SELECT STYLES */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+/* 🟢 Warna Ungu saat input fokus */
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(121, 75, 196, 0.25); /* Bayangan ungu */
+}
+
+/* Custom Select (Dropdown) */
+.custom-select {
+    position: relative;
+    display: block; 
+    margin-bottom: 20px;
+}
+.custom-select select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    margin-bottom: 0;
+    padding-right: 40px; 
+}
+.custom-select::after {
+    content: '▼'; 
+    position: absolute;
+    top: 50%;
+    right: 15px; 
+    transform: translateY(-50%);
+    pointer-events: none; 
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+}
+/* Tombol Hitung */
+button:not(.formula-btn) { 
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+/* 🟢 Warna Ungu Lebih Gelap saat hover */
+button:hover:not(.formula-btn) {
+    background-color: var(--primary-dark); 
+}
+button:active:not(.formula-btn) {
+    transform: translateY(2px);
+}
+
+/* Hasil */
+#hasil {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--white-color);
+    /* 🟢 Border ungu */
+    border: 1px solid var(--primary-color); 
+    border-left: 5px solid var(--primary-color); 
+    border-radius: 8px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: center;
+}
+#hasil strong {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 2rem;
+    display: block;
+    margin-top: 10px;
+}
